@@ -5,6 +5,8 @@
 #include <stdlib.h>
 #include <stdint.h>
 
+#include <signal.h>
+
 constexpr size_t DEPTH = 1000;
 // 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17
 //   ^       ^                        ^ 
@@ -27,6 +29,10 @@ intptr_t fillStack(volatile void* lastPointer /*Force CPU to write it's register
     } else {
         return fillStack(lastPointer, term - 1);
     }
+}
+
+void init() {
+    stack_t ss = {};
 }
 
 int main(int argc, [[maybe_unused]] char* argv[argc + 1]) {
